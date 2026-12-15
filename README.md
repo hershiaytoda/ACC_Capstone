@@ -9,8 +9,11 @@ DS 2002 at UVA Final Project
 | Hershi | [hershiaytoda](https://github.com/hershiaytoda) | Worked with the weather API, joined the data, and did Q3 (weather correlation) |
 | Angelia | [angeliaanne](https://github.com/angeliaanne) | Worked on Q2 (SKU consolidation), Q4 (store locations), and Q5 (board games) |
 
-## Summary
-Our team was able to clean up Walmart sales information for stores located in Florida during the month of September 2024. We then merged that data set with weather information we pulled via the Open-Meteo API. Our goal was to determine if people were changing their purchasing habits prior to when Hurricane Helene hit on September 26. In general, stores saw an increase of approximately 146% in total number of units sold the week prior to the storm. It appears that people began making more purchases about two days before the worst weather arrived. Breakfast food items such as Pop-Tarts and emergency supply items experienced some of the highest increases. We also investigated the reported 250% increase in board game sales; however, it appeared that the increased volume of sales was due to an overall increase in purchasing activity and poor categorization of products rather than people purchasing more board games.
+## Summary & Project Overvview
+
+This project and repo is a data analytics project focused on evaluating the performance of Atlantic Coast Conference (ACC) men's college basketball teams during the 2026–2027 season. The project combines game results collected from ESPN's API with team performance metrics from Bart Torvik to investigate the relationship between statistical team ratings and actual on-court performance. By integrating these data sources, we aim to explore questions about team strength, game outcomes, offensive and defensive efficiency, and the extent to which advanced statistical ratings reflect real game results.
+
+The project uses Python for data collection and preparation, SQLite for relational data storage and SQL analysis, and data visualizations to communicate findings. We also plan to develop a FastAPI application to make selected project data and analytical results accessible through API endpoints.
  
 
 ## Repo Structure
@@ -24,13 +27,13 @@ ACC_Captsone/
 │   └── SCRATCH/
 │       ├── _2026-10-23 — Midterm Checkpoint — Lab.ipynb
 │       └── _2026_10_30_—_Midterm_Progress_—_Lab.ipynb
-└── DATA/
-    ├── walmart_transactions.csv       <- ~25,000 messy POS records
-    ├── store_locations.csv            <- Florida store metadata
-    ├── product_catalog.csv             <- product/SKU reference
-    ├── distribution_centers.csv       <- distribution center info
-    └── inventory_and_sales.db         <- SQLite: daily_sales_summary + inventory_levels
-
+├── DATA/
+│   ├── 2027_team_results.csv
+│   ├── torvik_acc_clean.csv
+│   ├── torvik_team_crosswalk.csv
+│   ├── espn_2026-12-14.json
+│   ├── espn_games_clean.csv
+│   └── acc_combined_games.csv
 ```
 
 ## Data
