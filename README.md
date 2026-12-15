@@ -16,15 +16,15 @@ Our team was able to clean up Walmart sales information for stores located in Fl
 ## Repo Structure
 
 ```
-walmart-hurricane-project/
+ACC_Captsone/
 ├── README.md                          <- this file
 ├── CHARTER.md                         <- team charter
-├── notebook/
+├── NOTEBOOKS/
 │   ├── walmart_hurricane_final.ipynb  <- final notebook (the deliverable)
 │   └── SCRATCH/
 │       ├── _2026-10-23 — Midterm Checkpoint — Lab.ipynb
 │       └── _2026_10_30_—_Midterm_Progress_—_Lab.ipynb
-└── data/
+└── DATA/
     ├── walmart_transactions.csv       <- ~25,000 messy POS records
     ├── store_locations.csv            <- Florida store metadata
     ├── product_catalog.csv             <- product/SKU reference
