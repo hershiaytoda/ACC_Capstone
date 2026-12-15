@@ -40,15 +40,23 @@ ACC_Captsone/
 
 | File | Source | Notes |
 |------|--------|-------|
-| `walmart_transactions.csv` | Course repo | Around 25,500 sales rows. There were duplicates, different timestamp formats, `$` signs in prices, negative quantities, and inconsistent store IDs and SKUs |
-| `store_locations.csv` | Course repo | 14 rows, but only 12 actual stores because 2 were repeated. Tallahassee was missing latitude and longitude |
-| `product_catalog.csv` | Course repo | Product/SKU reference file. Some products had multiple SKUs and some package sizes were wrong |
-| `distribution_centers.csv` | Course repo | 5 distribution centers. Some values were messy, like `~750`, and some costs were missing |
-| `inventory_and_sales.db` | Course repo | SQLite database with `daily_sales_summary` and `inventory_levels`. Some dates had different formats and `units_on_order` was missing in places |
+| `2027_team_results.csv` | Bart Torvik | Original 2026–2027 college basketball team statistics dataset. Contains advanced performance metrics for Division I teams. |
+| `torvik_acc_clean.csv` | Bart Torvik | Cleaned dataset containing the 18 ACC teams. Includes team name, conference, record, adjusted offensive efficiency (`adjoe`), adjusted defensive efficiency (`adjde`), Barthag (`barthag`), and national ranking. |
+| `torvik_team_crosswalk.csv` | Bart Torvik / ESPN | Team-name crosswalk used to standardize differences between Torvik and ESPN team names. All 18 ACC teams were successfully matched. |
+| `espn_2026-12-14.json` | ESPN API | Raw JSON response retrieved from ESPN's scoreboard API for December 14, 2026. |
+| `espn_games_clean.csv` | ESPN API | Cleaned game-level dataset containing 191 games collected between November 3 and December 14, 2026. Includes game dates, home and away teams, scores, ESPN team IDs, abbreviations, and game completion status. |
+| `acc_combined_games.csv` | ESPN API / Bart Torvik | Combined dataset joining ESPN game results with Bart Torvik performance metrics for ACC teams. Contains 191 games and 20 columns, with Torvik ratings attached wherever available. |
 
-We also used the **Open-Meteo Historical Weather API**: `https://archive-api.open-meteo.com/v1/archive`.
+### Data Collection
 
-We pulled daily rain, maximum wind speed, and average sea-level pressure. We set `timezone=America/New_York` so the weather dates would match the sales dates in Eastern time.
+We used the **Bart Torvik** website to obtain advanced college basketball statistics for the 2026–2027 season. The original dataset was filtered to include the 18 ACC teams, and selected performance metrics were retained for analysis. A team-name crosswalk was created to standardize naming differences between Bart Torvik and ESPN.
+
+We also used the **ESPN Scoreboard API**: `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard`.
+
+We collected game data for ACC teams from November 3 through December 14, 2026, using the `groups=2` parameter. This returned ACC games against both conference and nonconference opponents. The API data was cleaned to extract game IDs, dates, home and away teams, scores, ESPN team IDs, abbreviations, and game completion status.
+
+Finally, the ESPN game data was combined with the cleaned Bart Torvik dataset using standardized team names. Torvik performance metrics were attached to ACC teams, while non-ACC opponents were retained with missing Torvik ratings where applicable.
+
 
 ## How to run
 
