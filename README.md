@@ -59,7 +59,11 @@ The ACC Reality Check API is built using **FastAPI** and **SQLite**. It retrieve
 
 The API is deployed using PythonAnywhere and is accessible at:
 
+
+Note: This is the base URL only and does not display API data by itself. Use the specific endpoint URLs listed below to retrieve data.
 - **Live API:** https://hershi03.pythonanywhere.com/
+
+  
 - **Interactive API Documentation:** https://hershi03.pythonanywhere.com/docs
 
 ### API Endpoints
