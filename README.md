@@ -22,7 +22,7 @@ The project uses Python for data collection and preparation, SQLite for relation
 ACC_Captsone/
 ├── README.md         <- this file
 ├── API/
-│   ├── api.py
+│   ├── main.py
 │   ├── requirements.txt
 │   ├── acc.db
 ├── NOTEBOOKS/
