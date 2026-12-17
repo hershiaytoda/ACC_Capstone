@@ -90,6 +90,9 @@ GET /matchup?a=Duke&b=Virginia
 GET /leaders?stat=points
 ```
 
+
+The /matchup endpoint determines the favorite team by comparing the two teams' Barthag ratings. The team with the higher Barthag is identified as the favorite and the efficiency-margin gap is reported separately.
+
 The `/leaders` endpoint accepts the following statistics: `points`, `rebounds`, `assists`, `steals`, and `blocks`. Invalid statistics return HTTP 400, while requests for unknown teams return HTTP 404.
 
 ### Technologies/Tools Used
