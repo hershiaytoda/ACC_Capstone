@@ -222,6 +222,7 @@ def get_games(
     return run_query(query, (date,))
 
 
+
 # 4. Compare two ACC teams
 @app.get("/matchup")
 def get_matchup(
@@ -243,14 +244,16 @@ def get_matchup(
             detail="One or both teams were not found."
         )
 
+    # Calculate the efficiency-margin difference
     margin_a = team_a["efficiency_margin"]
     margin_b = team_b["efficiency_margin"]
 
     difference = margin_a - margin_b
 
-    if difference > 0:
+    # Determine the favorite using the higher Barthag rating
+    if team_a["barthag"] > team_b["barthag"]:
         favorite = team_a["team"]
-    elif difference < 0:
+    elif team_b["barthag"] > team_a["barthag"]:
         favorite = team_b["team"]
     else:
         favorite = "Even"
@@ -262,6 +265,7 @@ def get_matchup(
         "efficiency_margin_gap": round(abs(difference), 2),
         "team_a_minus_team_b": round(difference, 2)
     }
+
 
 
 # 5. Return ACC player leaders by per-game average
