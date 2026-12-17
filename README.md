@@ -21,12 +21,8 @@ The project uses Python for data collection and preparation, SQLite for relation
 ```
 ACC_Captsone/
 ├── README.md                          <- this file
-├── CHARTER.md                         <- team charter
 ├── NOTEBOOKS/
-│   ├── walmart_hurricane_final.ipynb  <- final notebook (the deliverable)
-│   └── SCRATCH/
-│       ├── _2026-10-23 — Midterm Checkpoint — Lab.ipynb
-│       └── _2026_10_30_—_Midterm_Progress_—_Lab.ipynb
+│   ├── Data_Collection_Notebook.ipynb 
 ├── DATA/
 │   ├── 2027_team_results.csv
 │   ├── torvik_acc_clean.csv
