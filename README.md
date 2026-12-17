@@ -53,6 +53,49 @@ We collected game data for ACC teams from November 3 through December 14, 2026, 
 
 Finally, the ESPN game data was combined with the cleaned Bart Torvik dataset using standardized team names. Torvik performance metrics were attached to ACC teams, while non-ACC opponents were retained with missing Torvik ratings where applicable.
 
+## API Deployment
+
+The ACC Reality Check API is built using **FastAPI** and **SQLite**. It retrieves team ratings, game results, and player statistics from the `acc.db` database, which combines ESPN game data with Bart Torvik ratings for the 2026–27 men's college basketball season.
+
+The API is deployed using PythonAnywhere and is accessible at:
+
+- **Live API:** https://hershi03.pythonanywhere.com/
+- **Interactive API Documentation:** https://hershi03.pythonanywhere.com/docs
+
+### API Endpoints
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/teams` | GET | Returns all 18 ACC teams with their records, efficiency margins, average opponent Barthag ratings, and team labels. |
+| `/teams/{team}` | GET | Returns a single team's summary and its five most recent games, including opponents and scoring margins. |
+| `/games?date=YYYY-MM-DD` | GET | Returns all games stored in the database for a specific date, including both teams and final scores. |
+| `/matchup?a={team1}&b={team2}` | GET | Compares two ACC teams using their current ratings, identifies the projected favorite, and reports the efficiency-margin difference. |
+| `/leaders?stat={stat}` | GET | Returns ACC player rankings by points, rebounds, assists, steals, or blocks per game. |
+
+### Example Requests
+
+```text
+GET /teams
+GET /teams/Duke
+GET /games?date=2026-12-16
+GET /matchup?a=Duke&b=Virginia
+GET /leaders?stat=points
+```
+
+The `/leaders` endpoint accepts the following statistics: `points`, `rebounds`, `assists`, `steals`, and `blocks`. Invalid statistics return HTTP 400, while requests for unknown teams return HTTP 404.
+
+### Technologies/Tools Used
+
+- **FastAPI:** Builds and serves the REST API.
+- **SQLite:** Stores the project data in `acc.db`.
+- **Python:** Handles database queries and API logic.
+- **PythonAnywhere:** Hosts the publicly accessible API.
+
+Note: The API reads from the existing SQLite database and does not make live requests to ESPN or Bart Torvik when endpoints are accessed.
+
+
+
+
 
 ## How to run
 
