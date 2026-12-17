@@ -126,26 +126,14 @@ You can also run it on your own computer by cloning the repo, opening the notebo
 
 
 ## Reflection
-
-
-**Angelia:** 
-
-If we had another week, I think I would've started Q4 and Q5 earlier since they weren't started yet at our first checkpoint. I also think we should've agreed on one cleaning method earlier because some of our numbers didn't match at first. For example, my first Q2 results showed 49,643 units, but after removing duplicates and rows with missing timestamps, it was actually 47,897.
-
-I think my biggest contribution was figuring out the different SKU codes and category names and combining them so the data was more accurate. I also used SQL to check the board game sales against the database instead of only relying on the CSV.
-
-**Megha:** 
-
-I cleaned the data, made the decision log, and did Q1, which made the most sense because the other questions all depended on having clean data first. 
-
-If we had another week, I would have put the cleaning in one shared function at the start and started this earlier, since we ended up with the cleaning steps copied in more than one place and our unit totals didn't match at first. I would also have checked the rows with missing timestamps before dropping them, instead of just assuming they wouldn't change the results. 
-
-I think my most valuable skill was careful cleaning and writing down every decision, with how many rows it affected, so that everyone else could trust the data and explain it. One thing that showed it worked was that my Q1 Breakfast numbers (73 to 377 units/day) matched Angelia's Pop-Tarts numbers from Q2, so our cleaning agreed.
-
-
-**Hershi:** 
-
-
-I worked on Question 3, the weather correlation analysis, and the Open-Meteo API integration. This included the daily_weather() function with retries, the daily sales-to-weather join with row-count checks, the category-level correlation heatmap, and the lag analysis. I also standardized the 18 category labels down to 10 and rebuilt the Orlando sales subset so Q3 used the same cleaning rules as Q1.
-
-My biggest contribution was the lag analysis. It showed that Orlando’s sales peaked on Sep 24 and wind peaked on Sep 26. Also I saw that the correlation with wind rises from 0.46 on the same day to 0.77 when sales are compared with wind two days later. This changed the Q3 answer from a weak same-day correlation to a clear timing pattern. Overall, shoppers bought before the storm arrived, not during it.
+Write at least one solid paragraph for each question.
+• The crosswalk. Which names failed to match, how did you fix them, and what would have happened to
+your answers if one ACC school had gone unmatched?
+• A pipeline decision. Choose one decision, such as how you handled unrated opponents, how you
+estimated possessions, or how you assigned game dates. What else could you have done, and how
+might your results have changed?
+• Trust. If your pipeline ran automatically every morning for the rest of the season, what would break
+first, and how would you find out?
+• Your numbers and Torvik's. Describe a place where your own calculation and Torvik's rating told
+different stories. Which did you believe, and why?
+• Teamwork. How did your team divide the work, and what would you change with another week?
