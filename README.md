@@ -3,11 +3,11 @@ DS 2002 at UVA Final Project
 
 ## Team
 
-| Name | gitHub | Role / main contributions |
-|------|--------|---------------------------|
-| Megha | [megha-krish](https://github.com/megha-krish) | Cleaned the data, made the decision log, and worked on Q1 (demand surge) |
-| Hershi | [hershiaytoda](https://github.com/hershiaytoda) | Worked with the weather API, joined the data, and did Q3 (weather correlation) |
-| Angelia | [angeliaanne](https://github.com/angeliaanne) | Worked on Q2 (SKU consolidation), Q4 (store locations), and Q5 (board games) |
+| Name    | GitHub                                          | Role                                                                               |
+| ------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Megha   | [megha-krish](https://github.com/megha-krish)   | Ratings CSV and crosswalk: Bart Torvik ratings pulls and dated snapshots, and the ESPN-to-Torvik team name crosswalk |
+| Hershi  | [hershiaytoda](https://github.com/hershiaytoda) | ESPN pulls and box scores; API and PythonAnywhere deployment                                                |
+| Angelia | [angeliaanne](https://github.com/angeliaanne)   | SQLite schema and queries                                                                                   |
 
 ## Summary & Project Overvview
 
