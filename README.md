@@ -1,129 +1,144 @@
 # ACC Capstone Project
 DS 2002 at UVA Final Project
 
+**Our question:** Which ACC men's basketball teams are as good as their records, and which ones built their records on easy opponents?
+
+- **Live API:** https://hershi03.pythonanywhere.com/teams
+- **API docs:** https://hershi03.pythonanywhere.com/docs
+- **Presentation video:** TODO: add link
+- **Slides:** TODO: add link, or delete this line
+
 ## Team
 
-| Name    | GitHub                                          | Role                                                                               |
-| ------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Megha   | [megha-krish](https://github.com/megha-krish)   | Ratings CSV and crosswalk: Bart Torvik ratings pulls and dated snapshots, and the ESPN-to-Torvik team name crosswalk |
-| Hershi  | [hershiaytoda](https://github.com/hershiaytoda) | ESPN pulls and box scores; API and PythonAnywhere deployment                                                |
-| Angelia | [angeliaanne](https://github.com/angeliaanne)   | SQLite schema and queries                                                                                   |
+| Name | GitHub | Role |
+|------|--------|------|
+| Megha | [megha-krish](https://github.com/megha-krish) | Ratings CSV and crosswalk: Bart Torvik ratings pulls and dated snapshots, and the ESPN-to-Torvik team name crosswalk |
+| Hershi | [hershiaytoda](https://github.com/hershiaytoda) | ESPN pulls and box scores; API and PythonAnywhere deployment |
+| Angelia | [angeliaanne](https://github.com/angeliaanne) | SQLite schema and queries |
 
-## Summary & Project Overvview
+## Summary
 
-This project and repo is a data analytics project focused on evaluating the performance of Atlantic Coast Conference (ACC) men's college basketball teams during the 2026–2027 season. The project combines game results collected from ESPN's API with team performance metrics from Bart Torvik to investigate the relationship between statistical team ratings and actual on-court performance. By integrating these data sources, we aim to explore questions about team strength, game outcomes, offensive and defensive efficiency, and the extent to which advanced statistical ratings reflect real game results.
-
-The project uses Python for data collection and preparation, SQLite for relational data storage and SQL analysis, and data visualizations to communicate findings. We also plan to develop a FastAPI application to make selected project data and analytical results accessible through API endpoints.
- 
+This project looks at the 18 ACC men's basketball teams during the 2026-27 season. We combined game results and box scores from ESPN with team ratings from Bart Torvik, compiled everything together in a SQLite database, and used SQL to answer insights about records, schedules, close games, efficiency, scoring, and how well the ratings predict winners. The results are also available through an API we built with FastAPI.
 
 ## Repo Structure
 
 ```
-ACC_Captsone/
-├── README.md         <- this file
-├── API/
-│   ├── main.py
-│   ├── requirements.txt
-│   ├── acc.db
+ACC_Capstone/
+├── README.md                              <- project documentation
 ├── NOTEBOOKS/
-│   ├── Data_Collection_Notebook.ipynb 
-├── DATA/
-│   ├── 2027_team_results.csv
-│   ├── torvik_acc_clean.csv
-│   ├── torvik_team_crosswalk.csv
-│   ├── espn_2026-12-14.json
-│   ├── espn_games_clean.csv
-│   └── acc_combined_games.csv
+│   ├── ACC_Capstone_Final.ipynb           <- final notebook: pipeline, Q1-Q6, charts, reflection
+│   └── SCRATCH/
+│       ├── Data_Collection_Notebook.ipynb  <- initial data pulls and ACC crosswalk
+│       └── [other scratch folders/files]  <- supporting work and intermediate files
+├── API/
+│   ├── api.py                             <- FastAPI app with the five routes
+│   ├── acc.db                             <- SQLite database
+│   └── requirements.txt                   <- API dependencies
+└── DATA/
+    ├── torvik_2026-*.csv                  <- ratings snapshots, one per date
+    ├── archive_check_2026-12-14.csv       <- used to check the archive ratings
+    ├── 2027_team_results.csv
+    ├── torvik_acc_clean.csv
+    ├── torvik_team_crosswalk.csv
+    ├── espn_2026-12-14.json
+    ├── espn_games_clean.csv
+    └── acc_combined_games.csv
+
 ```
 
 ## Data
 
+### Sources
+
+| Source | URL | Dates pulled |
+|--------|-----|--------------|
+| Bart Torvik ratings | https://barttorvik.com/2027_team_results.csv | December 15 and 16, 2026 |
+| Bart Torvik Time Machine | https://barttorvik.com/trank-time-machine.php | December 17, 2026 (TODO Hershi: confirm the source and date) |
+| ESPN API | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball | December 17, 2026 |
+
+### Files
+
 | File | Source | Notes |
 |------|--------|-------|
-| `2027_team_results.csv` | Bart Torvik | Original 2026–2027 college basketball team statistics dataset. Contains advanced performance metrics for Division I teams. |
-| `torvik_acc_clean.csv` | Bart Torvik | Cleaned dataset containing the 18 ACC teams. Includes team name, conference, record, adjusted offensive efficiency (`adjoe`), adjusted defensive efficiency (`adjde`), Barthag (`barthag`), and national ranking. |
-| `torvik_team_crosswalk.csv` | Bart Torvik / ESPN | Team-name crosswalk used to standardize differences between Torvik and ESPN team names. All 18 ACC teams were successfully matched. |
-| `espn_2026-12-14.json` | ESPN API | Raw JSON response retrieved from ESPN's scoreboard API for December 14, 2026. |
-| `espn_games_clean.csv` | ESPN API | Cleaned game-level dataset containing 191 games collected between November 3 and December 14, 2026. Includes game dates, home and away teams, scores, ESPN team IDs, abbreviations, and game completion status. |
-| `acc_combined_games.csv` | ESPN API / Bart Torvik | Combined dataset joining ESPN game results with Bart Torvik performance metrics for ACC teams. Contains 191 games and 20 columns, with Torvik ratings attached wherever available. |
+| `torvik_2026-*.csv` | Bart Torvik | Ratings for all 365 Division I teams on the date in the file name. We saved the ones from December 15 on ourselves. The earlier ones are from the Time Machine archive. |
+| `archive_check_2026-12-14.csv` | Bart Torvik Time Machine | One archive day, only used to compare the archive to our own file. |
+| `2027_team_results.csv` | Bart Torvik | Our first ratings download. Same data as `torvik_2026-12-15.csv`. |
+| `torvik_acc_clean.csv` | Bart Torvik | Ratings for just the 18 ACC teams. |
+| `torvik_team_crosswalk.csv` | Torvik / ESPN | Matches ESPN and Torvik names for the 18 ACC teams. |
+| `espn_2026-12-14.json` | ESPN API | Raw scoreboard response for December 14, 2026. |
+| `espn_games_clean.csv` | ESPN API | 191 games from our first pull, November 3 to December 14, 2026. |
+| `acc_combined_games.csv` | ESPN / Torvik | The same 191 games with Torvik ratings added. |
 
-### Data Collection
+### How we collected it
 
-We used the **Bart Torvik** website to obtain advanced college basketball statistics for the 2026–2027 season. The original dataset was filtered to include the 18 ACC teams, and selected performance metrics were retained for analysis. A team-name crosswalk was created to standardize naming differences between Bart Torvik and ESPN.
+Our first pull covered ACC games from November 3 to December 14. We later found that it missed 14 games from November 1 and 2, so the final notebook pulls everything again starting on November 1. It also adds the box score for every game and matches the non-ACC opponents to their Torvik ratings.
 
-We also used the **ESPN Scoreboard API**: `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard`.
+### Checking the Time Machine ratings
 
-We collected game data for ACC teams from November 3 through December 14, 2026, using the `groups=2` parameter. This returned ACC games against both conference and nonconference opponents. The API data was cleaned to extract game IDs, dates, home and away teams, scores, ESPN team IDs, abbreviations, and game completion status.
+To get a better understanding and answer for Q6, our earlier ratings for Q6 come from Torvik's Time Machine archive. To see if the archive was reliable, we cross-referenced one day of it with data we pulled ourselves at that time. All 365 teams had the same record, and the ratings were very similar, only off by a few decimal points. Adjusted offense and defense were off by less than 0.01 on average (0.16 at most), and Barthag was never off by more than 0.001. We therefore believe this was a reliable tool to enhance our analysis. 
 
-Finally, the ESPN game data was combined with the cleaned Bart Torvik dataset using standardized team names. Torvik performance metrics were attached to ACC teams, while non-ACC opponents were retained with missing Torvik ratings where applicable.
+## Database
 
-## API Deployment
+`acc.db` has six tables. The notebook uses `INSERT OR REPLACE`, so loading the data twice does not add duplicates.
 
-The ACC Reality Check API is built using **FastAPI** and **SQLite**. It retrieves team ratings, game results, and player statistics from the `acc.db` database, which combines ESPN game data with Bart Torvik ratings for the 2026–27 men's college basketball season.
+| Table | One row per | Primary key | Rows |
+|-------|-------------|-------------|------|
+| `teams` | team | `team_id` | 170 |
+| `team_crosswalk` | team name from each source | `source`, `source_name` | 339 |
+| `ratings` | team on each snapshot date | `snapshot_date`, `torvik_team` | 1,825 |
+| `games` | game | `game_id` | 214 |
+| `team_games` | team in each game | `game_id`, `team_id` | 428 |
+| `player_games` | player in each game | `game_id`, `player_id` | 4,644 |
 
-The API is deployed using PythonAnywhere and is accessible at:
+There is also a small helper table, `q6_games`, with the favorite and winner for each game in Q6.
 
+## API
 
-Note: This is the base URL only and does not display API data by itself. Use the specific endpoint URLs listed below to retrieve data.
-- **Live API:** https://hershi03.pythonanywhere.com/
+The API is built with FastAPI and hosted on PythonAnywhere. It only reads `acc.db`, so it never contacts ESPN or Torvik. The base URL does not show any data by itself, so use one of these routes:
 
-  
-- **Interactive API Documentation:** https://hershi03.pythonanywhere.com/docs
+| Route | What it returns |
+|-------|-----------------|
+| [`/teams`](https://hershi03.pythonanywhere.com/teams) | All 18 ACC teams with their record, efficiency margin, average opponent Barthag, and a label |
+| [`/teams/{team}`](https://hershi03.pythonanywhere.com/teams/Duke) | One team's summary and its last five games |
+| [`/games?date=YYYY-MM-DD`](https://hershi03.pythonanywhere.com/games?date=2026-12-16) | Every game on that date with both scores |
+| [`/matchup?a={team}&b={team}`](https://hershi03.pythonanywhere.com/matchup?a=Duke&b=Virginia) | Both teams' ratings, the favorite (the higher Barthag), and the efficiency margin gap (ACC teams only) |
+| [`/leaders?stat={stat}`](https://hershi03.pythonanywhere.com/leaders?stat=points) | Top 25 ACC players per game in `points`, `rebounds`, `assists`, `steals`, or `blocks` |
 
-### API Endpoints
+The records in the API come from Torvik's file. It has Louisville at 7-4 instead of 8-4 because we saved it before their December 16 game was over.
 
-| Endpoint | Method | Description |
-|---|---|---|
-| `/teams` | GET | Returns all 18 ACC teams with their records, efficiency margins, average opponent Barthag ratings, and team labels. |
-| `/teams/{team}` | GET | Returns a single team's summary and its five most recent games, including opponents and scoring margins. |
-| `/games?date=YYYY-MM-DD` | GET | Returns all games stored in the database for a specific date, including both teams and final scores. |
-| `/matchup?a={team1}&b={team2}` | GET | Compares two ACC teams using their current ratings, identifies the projected favorite, and reports the efficiency-margin difference. |
-| `/leaders?stat={stat}` | GET | Returns ACC player rankings by points, rebounds, assists, steals, or blocks per game. |
+An unknown team returns a 404 error. A bad date or stat returns a 400 error.
 
-### Example Requests
-
-```text
-GET /teams
-GET /teams/Duke
-GET /games?date=2026-12-16
-GET /matchup?a=Duke&b=Virginia
-GET /leaders?stat=points
-```
-
-
-The /matchup endpoint determines the favorite team by comparing the two teams' Barthag ratings. The team with the higher Barthag is identified as the favorite and the efficiency-margin gap is reported separately.
-
-The `/leaders` endpoint accepts the following statistics: `points`, `rebounds`, `assists`, `steals`, and `blocks`. Invalid statistics return HTTP 400, while requests for unknown teams return HTTP 404.
-
-### Technologies/Tools Used
-
-- **FastAPI:** Builds and serves the REST API.
-- **SQLite:** Stores the project data in `acc.db`.
-- **Python:** Handles database queries and API logic.
-- **PythonAnywhere:** Hosts the publicly accessible API.
-
-Note: The API reads from the existing SQLite database and does not make live requests to ESPN or Bart Torvik when endpoints are accessed.
-
-
-
-
+**Team labels:** A team gets the first label that fits: "Unbeaten" (no losses), "Tough schedule" (average opponent Barthag of 0.600 or higher), "High efficiency margin" (15 or higher), "Positive efficiency margin" (above 0), or "Negative efficiency margin".
 
 ## How to run
 
-1. Open `notebooks/walmart_hurricane_final.ipynb` in Google Colab. You can use the "Open in Colab" badge, or go to File → Open notebook → GitHub and paste the repo link.
-2. Run the first cell, which clones the repo so the notebook can access the `data/` folder.
-3. Go to Runtime → **Restart and run all** to run the whole notebook. You'll need internet for the weather API part.
-4. You don't need an API key since Open-Meteo is free. We used `pandas`, `matplotlib`, `sqlite3`, and `requests`, which are already available in Colab.
+**Notebook**
 
-You can also run it on your own computer by cloning the repo, opening the notebook in Jupyter, and running all the cells. The notebook checks for the files in `data/` or `../data/`.
+1. Open `NOTEBOOKS/ACC_Capstone_Final.ipynb` in Google Colab (File > Open notebook > GitHub, then paste the repo link).
+2. Click Runtime > **Restart and run all**. The first cell clones the repo so the notebook can read the `DATA/` folder.
+3. The first run takes a few minutes because it downloads a box score for every game. You don't need an API key.
+4. The notebook downloads `acc.db` when it finishes building it.
+
+To add a new day of ratings, save the Torvik CSV as `DATA/torvik_YYYY-MM-DD.csv`, push it, change `LAST_DAY` in the first cell to that date, and run the notebook again in a new Colab session.
+
+**Creating the API on your own computer**
+
+1. Go to the `API/` folder and run `pip install -r requirements.txt`.
+2. Run `uvicorn main:app --reload` and open http://127.0.0.1:8000/docs.
+
+To update the live site, upload the new `acc.db` next to `main.py` on PythonAnywhere and reload it.
 
 ## Key findings
 
+These use 214 games from November 1 to December 16, 2026.
 
-
-## Recommendation
-
-
+- **Q1, record vs. rating:** Pittsburgh's record looks better than its rating. It is 11-1 but only 13th in the ACC in efficiency margin. Louisville is the opposite, at 8-4 but 4th.
+- **Q2, schedules:** Louisville has played the hardest schedule (average opponent Barthag of 0.688) and Syracuse the easiest (0.394). Pittsburgh's schedule is the 4th hardest, so its record is not just from easy opponents.
+- **Q3, close games:** Notre Dame and SMU have the most close wins, with 3 of their 10 wins each.
+- **Q4, efficiency:** Syracuse looks a lot better in raw efficiency margin (+27.5) than in Torvik's adjusted margin (+14.5). It has also played the easiest schedule.
+- **Q5, scoring:** NC State depends on one player the most. Paul McNeil Jr. has 24.4% of the team's points.
+- **Q6, predicting winners:** The team with the higher Barthag won 77 of 96 games (80.2%), but only 24 of 38 when the two ratings were within 0.10.
 
 ## Reflection
-Find our reflection answers at the bottom of our final notebook
+
+Our answers to the five reflection questions are in section 7 of `NOTEBOOKS/ACC_Capstone_Final.ipynb`.
