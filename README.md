@@ -106,12 +106,16 @@ The API is built with FastAPI and hosted on PythonAnywhere. It only reads `acc.d
 
 The records in the API come from Torvik's file. It has Louisville at 7-4 instead of 8-4 because we saved it before their December 16 game was over.
 
-Example Requests
+Example Requests:
 
 GET /teams
+
 GET /teams/Duke
+
 GET /games?date=2026-12-16
+
 GET /matchup?a=Duke&b=Virginia
+
 GET /leaders?stat=points
 
 An unknown team returns a 404 error. A bad date or stat returns a 400 error.
