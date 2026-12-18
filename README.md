@@ -5,7 +5,7 @@ DS 2002 at UVA Final Project
 
 - **Live API:** https://hershi03.pythonanywhere.com/teams
 - **API docs:** https://hershi03.pythonanywhere.com/docs
-- **Presentation video:** TODO: add link
+- **Presentation video:** https://docs.google.com/videos/d/1n4_Y0TbGPgYDOLuKwrqyKvphXOY2KeLjlfbsw0P-PXw/play?usp=sharing
 - **Slides:** [DS 2002 Final Presentation Slides (PDF)](https://github.com/hershiaytoda/ACC_Capstone/blob/main/DS%202002%20Final%20Presentation.pdf).
 
 ## Team
