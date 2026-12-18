@@ -18,7 +18,7 @@ DS 2002 at UVA Final Project
 
 ## Summary
 
-This project looks at the 18 ACC men's basketball teams during the 2026-27 season. We combined game results and box scores from ESPN with team ratings from Bart Torvik, compiled everything together in a SQLite database, and used SQL to answer insights about records, schedules, close games, efficiency, scoring, and how well the ratings predict winners. The results are also available through an API we built with FastAPI.
+This project looks at the 18 ACC men's basketball teams during the 2026-27 season. We combined game results and box scores from ESPN with team ratings from Bart Torvik, compiled everything together in a SQLite database, and used SQL to answer insights about records, schedules, close games, efficiency, scoring, and how well the ratings predict winners. The results are also available through an API we built with FastAPI. For this project, we used a Claude Agent to help with issues such as debugging and data uploading, but also to check over our work to ensure accuracy. 
 
 ## Repo Structure
 
